@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="h1 mb-4">Welcome to Ayumn's Grocery Store, {{ user.name }}!</div>
+
+    {% for category, products in categories.items() %}
+
+    {% if products|length > 0 %}
+        <h3 class="mt-4">{{ category }}</h3>
+        <div class="row">
+            {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text">
+                                <strong>Product ID:</strong> {{ product.id }}<br>
+                                <strong>Price:</strong> ₹{{ product.price }}<br>
+                                <strong>Quantity:</strong> {{ product.quantity }}<br>
+                                <strong>Manufactured On:</strong> {{ product.man_date.strftime('%Y-%m-%d') if product.man_date else 'N/A' }}
+                            </p>
+                            <form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+                                <button type="submit" class="btn btn-primary w-100">Add to Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+            {% endfor %}
+        </div>
+            {% endif %}
+    {% endfor %}
+</div>
+
+
+{% endblock %}

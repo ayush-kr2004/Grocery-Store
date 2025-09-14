@@ -1,0 +1,66 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+  Add product - Grocery
+{% endblock %}
+
+{% block content %}
+    <h1>Add New product</h1>
+    <br><br>
+    <form  method="post" class="form">
+        <div class="formdiv">
+        <div class="form-group">
+            <label for="name" class="form-label">product Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="form-group mt-2">
+            <label for="price" class="form-label">Price</label>
+            <input type="numeric" class="form-control" id="price" name="price" required>
+        </div>
+        <div class="form-group mt-2">
+            <label for="category" class="form-label">Category</label>
+            <select class="form-control" id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="{{ category.id }}" selected>{{ category.name }}</option>
+                {% for _category in categories %}
+                {% if category.id != _category.id  %}
+                    <option value="{{ _category.id }}">{{ _category.name }}</option>
+                {% endif %} 
+                    
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group mt-2">
+            <span><label for="quantity" class="form-label">Quantity</label></span>
+            <span><input type="numeric" class="form-control" id="quantity" name="quantity" required></span>
+        </div>
+        <div class="form-group mt-2">
+            <label for="manufacture_date" class="form-label">Manufacture Date</label>
+            <input type="date" class="form-control" id="manufacture_date" name="manufacture_date" required>
+        </div>
+        <div >
+        <input type="submit" class="btn btn-primary  mt-2" value="Add product">
+        </div>
+        </div>
+    </form>
+    
+{% endblock %}
+{% block style %}
+    <style>
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        } 
+        .form-group {
+            
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .formdiv {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+{% endblock %}

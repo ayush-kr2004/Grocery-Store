@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Your Order</h2>
+
+
+{% if cart and cart|length > 0 %}
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category ID</th>
+            <th>Manufacture Date</th>
+            <th>Unit Price</th>
+            <th>Available Quantity</th>
+            <th>In Cart</th>
+            <th>Subtotal</th>
+            <!-- <th>Actions</th> -->
+        </tr>
+    </thead>
+    <tbody>
+        {% set total = 0 %}
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.name }}</td>
+            <td>{{ order.category_id }}</td>
+            <td>{{ order.man_date }}</td>
+            <td>₹{{ "%.2f"|format(order.price) }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.cart_quantity }}</td>
+            <td>
+                ₹{{ "%.2f"|format(order.price * order.cart_quantity) }}
+                {% set total = total + (order.price * order.cart_quantity) %}
+            </td>
+            <td>
+                <form action="{{ url_for('remove_from_cart', product_id=order.id) }}" method="post">
+                    <button type="submit"><i class="fas fa-trash"></i></button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="6" style="text-align:right;"><strong>Total:</strong></td>
+            <td><strong>₹{{ "%.2f"|format(fT) }}</strong></td>
+        </tr>
+    </tfoot>
+
+</table>
+    <!-- <tr>
+        <td colspan="10" style="text-align:right;">
+            <form action="{{ url_for('checkout') }}" method="post" style="display:inline;">
+                <button type="submit" style="float:right;">Proceed to Checkout</button>
+            </form>
+        </td>
+    </tr> -->
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}

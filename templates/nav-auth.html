@@ -1,0 +1,57 @@
+
+
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{url_for('index')}}">Ayumn's Grocery</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarText">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center">
+        {% if 'user_id' in session %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{url_for('profile')}}">
+              <i class="fa fa-user me-1"></i> Profile
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{url_for('orders')}}">
+              <i class="fa fa-list me-1"></i> Orders
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link position-relative" href="{{url_for('cart')}}">
+              <i class="fa fa-shopping-cart me-1"></i> Cart
+              <!-- Optionally add a badge for cart count -->
+              {# <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">3</span> #}
+            </a>
+          </li>
+        {% endif %}
+        {% if 'user_id' not in session %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{url_for('login')}}">
+              <i class="fa fa-sign-in-alt me-1"></i> Login
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{url_for('register')}}">
+              <i class="fa fa-user-plus me-1"></i> Register
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+       {% if 'user_id' in session %}
+      <form class="d-flex ms-lg-3" action="/search" method="post" role="search">
+        <input class="form-control me-2" type="text" name="query" id="search" placeholder="Search products..." aria-label="Search">
+        <button class="btn btn-outline-success" type="submit">
+          <i class="fa fa-search"></i>
+        </button>
+      </form>
+      {% endif %}
+     
+    </div>
+  </div>
+</nav>
+
